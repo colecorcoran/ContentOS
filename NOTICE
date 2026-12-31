@@ -1,0 +1,14 @@
+ContentOS — local video editing and content repurposing
+Copyright (C) 2026 ContentOS contributors
+SPDX-License-Identifier: GPL-3.0-only
+
+ContentOS is free software. You can redistribute it and modify it under
+the terms of version 3 of the GNU General Public License as published by
+the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY, including the implied warranties of MERCHANTABILITY
+or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE for the full terms.
+
+Corresponding source: https://github.com/colecorcoran/ContentOS
+Separately installed dependencies retain their respective licenses.
