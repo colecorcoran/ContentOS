@@ -35,13 +35,16 @@ function accountControls(panel){
    card.append(data.connected?btn('Disconnect ChatGPT',()=>update('logout')):btn('Sign in with ChatGPT',()=>update('login'),'blue'));
   }
   update('status');
-  panel.append(el('small','Optional OpenRouter account for audio transcription and alternative models'));
+  const advanced=el('details',null,'advancedAI'),inside=el('div',null,'stack');
+  advanced.append(el('summary','Optional transcription and other models'),inside);
+  panel.append(advanced);panel=inside;advanced.open=RouterAI.connected();
+  panel.append(el('small','OpenRouter bills audio transcription separately. Import SRT or VTT subtitles to skip this step.'));
  }
  const online=RouterAI.connected();
- panel.append(el('b',online?'OpenRouter connected':'Use your own AI account'));
+ panel.append(el('b',online?'OpenRouter connected':'OpenRouter'));
  if(online){
   if(P&&sectionKey==='desk')panel.append(btn('Ask AI to edit',()=>aiComposer(),'blue'));
-  panel.append(el('small','Connected for this tab only.'),btn('Disconnect',()=>{RouterAI.clear();refreshAccount();msg('Disconnected. Revoke the app key in OpenRouter to disable it there too.')}))
+  panel.append(el('small','Connected until you close this window.'),btn('Disconnect',()=>{RouterAI.clear();refreshAccount();msg('Disconnected. Revoke the app key in OpenRouter to disable it there too.')}))
  }else{
   panel.append(el('p','Use free models or your own OpenRouter credits. No shared billing.'),btn('Connect OpenRouter',authorizeAI,'blue'))
  }

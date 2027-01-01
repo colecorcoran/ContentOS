@@ -2,9 +2,18 @@
 
 Free, open-source video editor for turning a long recording into shorter clips. No course purchase required.
 
-**Desktop development preview 0.10** · The desktop app is the Mac and Windows target. ChatGPT login has been tested on Apple silicon. Windows runtime testing is pending. There is no notarized Mac installer or signed Windows release yet.
+## Get the desktop beta
 
-The desktop app includes the editor and ChatGPT connection. Use the same app for both. The standalone HTML is a development artifact without desktop sign-in. Projects in other builds are separate. Keep original footage and use Save edit file before switching builds.
+Download one ZIP from [GitHub Releases](https://github.com/colecorcoran/ContentOS/releases). Skip the automatically generated source archives unless you plan to build the app.
+
+- **Mac** — In About This Mac, choose Apple Silicon for an M-series chip or Intel for an Intel processor. Unzip and move ContentOS.app to Applications.
+- **Windows x64** — Choose Extract All, keep the folder together and open ContentOS.exe.
+
+The Mac beta is locally signed and has no Apple notarization. Windows is unsigned. If the system blocks launch, keep security protections on and report the message. Automated Windows tests use a hosted runner. Real Windows ChatGPT sign-in and Intel Mac operation still need hands-on testing.
+
+## First edit
+
+Start with a short MP4. Click Quick start for the steps. Save an edit file and keep your original recordings. There is no cloud backup. ChatGPT is optional. No API key is needed for eligible ChatGPT plans. Automatic transcription is a separate paid OpenRouter feature. You can import SRT or VTT for free.
 
 ## Desktop preview with ChatGPT
 

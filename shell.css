@@ -68,3 +68,8 @@ h1{font-size:28px;letter-spacing:-.9px}
 #planner .stack button.destination{font-size:12px;padding:6px}
 #planner .stack button.destination.on{background:#e0edff;color:#165ab4}
 @media(max-width:720px){.editing.showSidebar #sidebar{position:fixed;top:60px;width:225px}}
+
+.startHeader{display:flex;align-items:center;gap:20px}.startHeader p,.startStep p{color:#424656;line-height:1.45;margin:5px 0}
+.startStep{border-top:1px solid #e7e8ed;padding-top:12px}.startStep button{margin-top:4px}
+.advancedAI summary{cursor:pointer;font-weight:600;font-size:13px;padding:12px 0}.advancedAI .stack{padding:0 0 12px}
+dialog{max-height:88vh;overflow:auto}dialog pre{white-space:pre-wrap;overflow-wrap:anywhere}

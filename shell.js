@@ -101,7 +101,7 @@ function showPanel(){
   panel.append(el('small','SOURCE'),el('b',P.name),link(P.camera?'Replace webcam':'Add webcam','webcam'),el('small','EXTRA FOOTAGE'),link('Import B-roll','addRoll'),btn('Browse library',()=>route('footy')));
   for(let [id,r] of assets)panel.append(btn(r.file.name,()=>layerDialog('roll',{},id)))
  }else if(tab==='Transcript'){
-  panel.append(btn(RouterAI.connected()?'Transcribe speech':'Connect AI to transcribe',transcribeDialog,'blue'),link('Load SRT or VTT','sub'),link('Edit transcript','dialogText'),link('Auto cut','autoCut'));
+  panel.append(btn(RouterAI.connected()?'Transcribe speech':'Connect OpenRouter to transcribe',transcribeDialog,'blue'),link('Load SRT or VTT','sub'),link('Edit transcript','dialogText'),link('Auto cut','autoCut'));
   for(let q of P.sub)panel.append(btn(Core.clock(q.a)+'  '+q.line,()=>{stop();atTime(q.a)},'cue'))
  }else{
   accountControls(panel);panel.append(el('small','OTHER OPTIONS'),link('Local assistant','assistant'),link('AI edit plan','ai'),btn('Style references',()=>route('references')),btn('Post copy',()=>postCopy(clip())))

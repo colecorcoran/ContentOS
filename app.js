@@ -7,12 +7,6 @@ function btn(t,fn,cn){let b=el('button',t,cn);b.onclick=fn;return b}
 function msg(t){(modal.open?modal:document.body).append($('status'));clearTimeout(timer);$('status').hidden=false;$('status').textContent=t;timer=setTimeout(()=>$('status').hidden=true,5500)}
 function dialog(h,p){$('heading').textContent=h;$('intro').textContent=p;$('inner').replaceChildren();if(!modal.open)modal.showModal();return $('inner')}
 $('close').onclick=()=>modal.close();
-$('help').onclick=()=>{let a=dialog('Your first edit','Use a short MP4 with audio to check your setup.');for(let t of [
-'1. Import your screen recording. Add track brings in a second camera file. Pick the track you want to hear.',
-'2. Scrub to either side of a mistake and split twice. Select the middle section and remove it. Drag clip edges to trim. Double-click a layer to edit or right-click to remove. Press R and click twice to mark an MP4 export range. Trim changes the selected section only.',
-'3. Open Transcript to transcribe speech or import timed subtitles. In Remix, choose up to 30 shorts. Use AI Chat for custom edits.',
-'4. Review the crop and export each video. Use MP4 for precise exports or live export for compatibility. Approve edits to plan posts. CSV schedules do not publish anything.',
-'5. Save an edit file before leaving. It contains your text, captions and cuts. Keep the original media to reconnect later. Browser data can be cleared.'])a.append(el('p',t))};
 function choose(accept,cb){let input=el('input');input.type='file';input.accept=accept;input.onchange=async()=>{if(input.files[0])try{await cb(input.files[0])}catch(e){msg(e.message)}};input.click()}
 function download(data,name){let url=URL.createObjectURL(data),a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 function io(op,key,value){return new Promise((resolve,reject)=>{if(!db)return reject(Error('Storage unavailable'));let tx=db.transaction('projects',op==='get'||op==='getAll'?'readonly':'readwrite'),store=tx.objectStore('projects'),q=op==='put'?store.put(value,key):op==='getAll'?store.getAll(key):store[op](key);tx.oncomplete=()=>resolve(q.result);tx.onabort=()=>reject(tx.error)})}

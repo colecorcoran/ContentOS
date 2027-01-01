@@ -17,7 +17,7 @@ const valid=w=>w&&w===win?.webContents&&w.getURL()===local;
 require('./chatgpt.cjs').install(require('electron'),valid);
 function create(){
  stage('creating window');
- win=new BrowserWindow({width:1390,height:930,minWidth:930,minHeight:680,title:'Smooth Content OS',backgroundColor:'#f5f6f8',icon:join(__dirname,'icon.png'),show:false,webPreferences:{preload:join(__dirname,"preload.cjs"),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,backgroundThrottling:false,webviewTag:false}});
+ win=new BrowserWindow({width:1390,height:930,minWidth:930,minHeight:680,title:'ContentOS',backgroundColor:'#f5f6f8',icon:join(__dirname,'icon.png'),show:false,webPreferences:{preload:join(__dirname,"preload.cjs"),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,backgroundThrottling:false,webviewTag:false}});
  const current=win;
  const show=()=>{if(!current.isDestroyed()){current.show();stage('window visible')}};
  const timer=setTimeout(show,5000);
