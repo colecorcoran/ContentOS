@@ -27,7 +27,8 @@ function controller(load) {
    if(typeof text!=='string'||!text.trim())return {error:'Empty response. Try a shorter request.'};
    return {text};
   }catch(e){
-   return {error:e.code==='ERR_MODULE_NOT_FOUND'?'Install the OpenAI development kit as described in README.md.':'ChatGPT request failed. Check connectivity, sign-in and plan limits.'};
+   if(/^PLAN_[a-z_.]{1,90}$/.test(e.code))return {error:'No edits applied. ChatGPT response '+e.code.slice(5).replaceAll('_',' ')+'.'};
+   return {error:({LISTENER:'Unable to open a local sign-in port.',LOGIN:'Sign in again to refresh your connection.',TIMEOUT:'Sign-in timed out. Try again.',LIMIT:'Plan limit reached. Check Manage usage.',DENIED:'Access declined. Check your plan and workspace permissions.',IDENTITY:'Account verification failed. Use the original account.',REVOKE:'Disconnected locally. Review access in ChatGPT settings.',STREAM:'Incomplete response. No edits applied.',HTTP:'OpenAI rejected the request. Review plan access and try again.'})[e.code]||'ChatGPT request failed. Check connectivity, sign-in and plan limits.'};
   }finally{busy=false}
  };
 }
@@ -35,24 +36,8 @@ function install({app,ipcMain,safeStorage,shell},valid){
  let client;
  const handle=controller(async()=>{
   if(client)return client;
-  const {createChatGPT}=await import('@siwc/local');
-  const available=()=>safeStorage.isEncryptionAvailable()&&(process.platform!=='linux'||safeStorage.getSelectedStorageBackend?.()!=='basic_text');
-  function check(){if(!available())throw Error('Secure storage unavailable')}
-  check();
-  client=createChatGPT({
-   appName:'ContentOS',appId:'contentos',redirectPort:8787,sendHostId:true,
-   storageDir:require('node:path').join(app.getPath('userData'),'chatgpt'),
-   credentialEncryption:{
-    id:'contentos-os-v1',isAvailable:available,
-    encrypt(value){check();return safeStorage.encryptString(value)},
-    decrypt(bytes){check();return safeStorage.decryptString(Buffer.from(bytes))}
-   },
-   openBrowser:async url=>{
-    const u=new URL(url);
-    if(u.origin!=='https://auth.openai.com'||u.username||u.password)throw Error('Unexpected destination');
-    await shell.openExternal(u.href);
-   }
-  });
+  if(!safeStorage.isEncryptionAvailable()||(process.platform==='linux'&&safeStorage.getSelectedStorageBackend()==='basic_text'))throw Error();
+  client=require('./plan.cjs').create({safeStorage,storageDir:require('node:path').join(app.getPath('userData'),'plan-v1'),openBrowser:url=>shell.openExternal(url)});
   return client;
  });
  ipcMain.handle('contentos-plan',(e,action,input)=>{

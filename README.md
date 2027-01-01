@@ -2,13 +2,9 @@
 
 Free, open-source video editor for turning a long recording into shorter clips. No course purchase required.
 
-**Development preview 0.9** · Live ChatGPT sign-in and Windows operation still need testing. No signed installer is available.
+**Desktop development preview 0.10** · The desktop app is the Mac and Windows target. ChatGPT login has been tested on Apple silicon. Windows runtime testing is pending. There is no notarized Mac installer or signed Windows release yet.
 
-## Start in Chrome
-
-Download the repository ZIP, extract it and open ContentOS.html in desktop Chrome. No installation or AI account needed for manual editing. Run **Check this computer**, then import a short H.264 MP4 with AAC audio. Split a clip, export it and check playback. Keep original footage and save an edit file before moving the app or clearing browser data. Browser and desktop workspaces are separate.
-
-Import SRT or VTT subtitles for speech-based highlights. Choose Remix, review the proposed cuts, then export approved clips. The scheduler exports a CSV for planning. It does not publish to social networks.
+The desktop app includes the editor and ChatGPT connection. Use the same app for both. The standalone HTML is a development artifact without desktop sign-in. Projects in other builds are separate. Keep original footage and use Save edit file before switching builds.
 
 ## Desktop preview with ChatGPT
 
@@ -17,9 +13,9 @@ For testers with Git and Node.js 22.12+ (including npm). From the extracted sour
     npm run setup
     npm start
 
-Setup downloads Electron and the current [OpenAI development kit](https://github.com/openai/sign-in-with-chatgpt-devkit) and builds its local SDK. The kit is not bundled or pinned in this preview. Review third-party code before installation. If setup fails, manual browser editing remains available.
+Setup installs Electron. This build implements the published OpenAI local OAuth protocol independently. No OpenAI devkit is installed. The app uses a temporary port on 127.0.0.1 during sign-in. Use Test a sample edit to verify plan access after login. Live access depends on account eligibility.
 
-1. Open Settings and select Sign in with ChatGPT. Approve eligible plan usage in your browser. Keep local port 8787 free during sign-in.
+1. Open Settings and select Sign in with ChatGPT. Approve eligible plan usage in your browser.
 2. Import a video and timed subtitles. Open AI Chat and choose Ask ChatGPT to edit.
 3. Review the prompt and selected transcript. Send it, inspect the suggested cuts and add the drafts you want. Requests count toward your plan limits. You can disconnect in Settings and manage permissions in ChatGPT.
 
